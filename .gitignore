@@ -1,0 +1,26 @@
+# Secrets & local configuration
+config/config.php
+.env
+.env.*
+
+# Runtime state, logs & backups
+storage/setup.pending
+storage/logs/*
+!storage/logs/.gitkeep
+storage/cache/*
+!storage/cache/.gitkeep
+storage/backups/*
+!storage/backups/.htaccess
+!storage/backups/index.html
+
+# Dependencies & tooling
+vendor/
+composer.phar
+*.log
+*.zip
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

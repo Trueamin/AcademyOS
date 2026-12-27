@@ -1,0 +1,7 @@
+<IfModule mod_headers.c>
+Header always unset X-Frame-Options
+Header unset X-Frame-Options
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline'; frame-ancestors https://web.telegram.org https://*.web.telegram.org; base-uri 'none'; object-src 'none'"
+Header always set Referrer-Policy "no-referrer"
+Header always set Cache-Control "no-store"
+</IfModule>

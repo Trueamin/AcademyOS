@@ -1,0 +1,16 @@
+# Root .htaccess — for hosts where the document root is the project folder (public_html/).
+# Best practice is to point the document root at /public instead; then this file is unused.
+Options -Indexes
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(src|config|storage|database|cron|cli|docs|tests|vendor)(/|$) - [F,L,NC]
+RewriteRule ^(\.git|\.env|composer\.(json|lock)|README\.md)$ - [F,L]
+RewriteRule ^public(?:/|$) - [L]
+RewriteRule ^$ admin/ [R=302,L]
+RewriteRule ^(admin|career)$ $1/ [R=302,L]
+RewriteRule ^admin/$ public/admin/index.php [L]
+RewriteRule ^career/$ public/career/index.html [L]
+RewriteRule ^installer/?$ public/installer/index.php [L]
+RewriteRule ^install/?$ public/install/index.php [L]
+RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
